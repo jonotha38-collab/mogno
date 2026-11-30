@@ -24,6 +24,10 @@ Se o SQL Editor cortar a colagem, use os três arquivos menores abaixo em um pro
 
 Os três arquivos juntos aplicam a mesma migração do passo 1. Depois deles, siga para o cadastro do administrador no passo 2.
 
+## Broches
+
+Cadastre broches pelo painel escolhendo a categoria **Broches**. Eles aparecem na seção "Broches Disponíveis", fora das araras de roupas, e usam a mesma sacola, o mesmo registro de pedido e a mesma confirmação de venda das demais peças. Nenhuma alteração no banco é necessária.
+
 ## Como a venda funciona
 
 O banco registra os itens, o preço e o número do pedido. A compradora usa esse número para continuar no WhatsApp, onde combina pagamento e entrega. O pedido pendente não bloqueia a peça. Ao confirmar uma venda, o banco atualiza o estoque na mesma transação. Se outra venda já consumiu uma peça do pedido, a confirmação falha sem vender as demais. Pedidos pendentes podem ser cancelados pelo painel.
