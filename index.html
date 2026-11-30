@@ -13,6 +13,7 @@
   <!-- Folha de Estilos Principal -->
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/refinements.css">
+  <link rel="stylesheet" href="css/brooches.css">
   <meta name="description" content="Mogno Brechó: peças únicas garimpadas em Aracaju. Conheça o acervo, confira medidas e reserve pelo WhatsApp.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -30,6 +31,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Navegação Principal">
         <ul class="nav-links">
           <li><a href="#catalogo" class="nav-link active"><span>Araras & Peças</span><small class="mobile-nav-description">Encontre seu próximo garimpo</small></a></li>
+          <li><a href="#broches" class="nav-link"><span>Broches</span><small class="mobile-nav-description">Pequenos achados para a lapela</small></a></li>
           <li><a href="#diferenciais" class="nav-link"><span>Sustentabilidade</span><small class="mobile-nav-description">O cuidado com o que já existe</small></a></li>
           <li><a href="#manifesto" class="nav-link"><span>Manifesto</span><small class="mobile-nav-description">Conheça a história do Mogno</small></a></li>
           <li><a href="#contato" class="nav-link"><span>Contato</span><small class="mobile-nav-description">Converse direto com Lucas</small></a></li>
@@ -253,6 +255,28 @@
       </div>
     </section>
 
+    <!-- VITRINE DE BROCHES (QUADRO DE LINHO) -->
+    <section class="brooch-section" id="broches" aria-labelledby="brooch-title">
+      <div class="container brooch-layout">
+        <div class="brooch-intro">
+          <span class="section-subtitle-tag">Pequenos achados</span>
+          <h2 class="section-main-title" id="brooch-title">Broches Disponíveis</h2>
+          <p class="brooch-lead">Cerâmica, madeira, camafeus e bijoux de outras décadas. Cada broche é único, revisado e com o fecho testado antes de ser alfinetado no quadro.</p>
+          <ul class="brooch-notes">
+            <li><span aria-hidden="true">✦</span>Combine com camisas de linho, blazers, chapéus e alças de bolsa.</li>
+            <li><span aria-hidden="true">✦</span>Medidas e estado declarados em cada peça.</li>
+          </ul>
+          <p class="brooch-counter" id="brooch-counter" role="status"></p>
+        </div>
+
+        <div class="brooch-board-frame">
+          <div class="brooch-board" id="brooch-board">
+            <!-- Renderizado dinamicamente pelo app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- MANIFESTO SUSTENTÁVEL / VIBE NATUREZA & PRAIA -->
     <section class="manifesto-section" id="manifesto"><div class="organic-print manifesto-organic-print" aria-hidden="true"></div>
 <div class="container manifesto-editorial">
@@ -359,7 +383,7 @@
             <div class="form-row-2">
               <div class="form-group">
                 <label class="form-label" for="prod-category">Categoria *</label>
-                <select id="prod-category" class="form-select" required><option value="vestidos">Vestidos</option><option value="saias">Saias</option><option value="camisas">Camisas</option><option value="camisetas">Camisetas</option><option value="calcas">Calças</option><option value="shorts">Shorts & bermudas</option><option value="conjuntos">Conjuntos</option><option value="alfaiataria">Blazers & alfaiataria</option><option value="praia">Praia & quimonos</option><option value="acessorios">Bolsas & acessórios</option></select>
+                <select id="prod-category" class="form-select" required><option value="vestidos">Vestidos</option><option value="saias">Saias</option><option value="camisas">Camisas</option><option value="camisetas">Camisetas</option><option value="calcas">Calças</option><option value="shorts">Shorts & bermudas</option><option value="conjuntos">Conjuntos</option><option value="alfaiataria">Blazers & alfaiataria</option><option value="praia">Praia & quimonos</option><option value="acessorios">Bolsas & acessórios</option><option value="broches">Broches</option></select>
               </div>
 
               <div class="form-group">
@@ -553,7 +577,7 @@
         <div class="form-row-2">
           <div class="form-group">
             <label class="form-label" for="edit-prod-category">Categoria</label>
-            <select id="edit-prod-category" class="form-select"><option value="vestidos">Vestidos</option><option value="saias">Saias</option><option value="camisas">Camisas</option><option value="camisetas">Camisetas</option><option value="calcas">Calças</option><option value="shorts">Shorts & bermudas</option><option value="conjuntos">Conjuntos</option><option value="alfaiataria">Blazers & alfaiataria</option><option value="praia">Praia & quimonos</option><option value="acessorios">Bolsas & acessórios</option></select>
+            <select id="edit-prod-category" class="form-select"><option value="vestidos">Vestidos</option><option value="saias">Saias</option><option value="camisas">Camisas</option><option value="camisetas">Camisetas</option><option value="calcas">Calças</option><option value="shorts">Shorts & bermudas</option><option value="conjuntos">Conjuntos</option><option value="alfaiataria">Blazers & alfaiataria</option><option value="praia">Praia & quimonos</option><option value="acessorios">Bolsas & acessórios</option><option value="broches">Broches</option></select>
           </div>
 
           <div class="form-group">
@@ -661,6 +685,7 @@
         <h5>Navegação</h5>
         <ul class="footer-links">
           <li><a href="#catalogo">Araras & Novidades</a></li>
+          <li><a href="#broches">Broches</a></li>
           <li><a href="#manifesto">Manifesto</a></li>
           <li><a href="#diferenciais">Sustentabilidade</a></li>
           <li><a href="#catalogo">Tamanhos & Medidas</a></li>

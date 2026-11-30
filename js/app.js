@@ -112,6 +112,7 @@
     else products = prepareProductVisuals(DEFAULT_PRODUCTS);
     populateSourcePresets();
     setupEventListeners();
+    setupBroochBoard();
     renderStoreCatalog();
     renderCart();
     renderAdminMetrics();
@@ -336,7 +337,7 @@
   }
 
   function updateConditionCounts() {
-    const available = products.filter(p => p.status !== 'vendido');
+    const available = products.filter(p => p.status !== 'vendido' && !isBrooch(p));
     const counts = {
       todos: available.length,
       'Impecável': 0,
@@ -364,6 +365,11 @@
     return item.category;
   }
 
+  // Broches têm vitrine própria (#broches) e ficam fora das araras.
+  function isBrooch(item) {
+    return catalogCategory(item) === 'broches';
+  }
+
   // --- RENDERIZAÇÃO DA VITRINE (LOJA) ---
   function renderStoreCatalog() {
     const status = document.getElementById('catalog-status');
@@ -374,12 +380,14 @@
       ready: ''
     }[catalogState];
     document.getElementById('retry-catalog').hidden = catalogState !== 'error';
+    renderBrooches();
     if (!elements.productsGrid) return;
 
     updateConditionCounts();
 
     // Filtragem
     let filtered = products.filter(item => {
+      if (isBrooch(item)) return false;
       // Categoria
       if (activeCategory !== 'todos' && catalogCategory(item) !== activeCategory) return false;
       // Tamanho
@@ -541,6 +549,88 @@
     });
   }
 
+  // --- VITRINE DE BROCHES (QUADRO DE LINHO) ---
+  function formatPrice(value) {
+    return 'R$ ' + Number(value).toFixed(2).replace('.', ',');
+  }
+
+  function renderBrooches() {
+    const board = document.getElementById('brooch-board');
+    const counter = document.getElementById('brooch-counter');
+    if (!board) return;
+
+    const brooches = products
+      .filter(isBrooch)
+      .sort((a, b) => Number(a.status === 'vendido') - Number(b.status === 'vendido'));
+    const available = brooches.filter(p => p.status !== 'vendido').length;
+
+    if (counter) {
+      counter.textContent = catalogState === 'loading' ? 'Carregando broches…'
+        : catalogState === 'error' ? ''
+        : available ? `${available} broche${available !== 1 ? 's' : ''} ${available !== 1 ? 'disponíveis' : 'disponível'}`
+        : '';
+    }
+
+    if (!brooches.length) {
+      board.innerHTML = `
+        <div class="brooch-empty">
+          <span class="brooch-empty-pin" aria-hidden="true"></span>
+          <p class="brooch-empty-title">${catalogState === 'loading' ? 'Alfinetando os broches…' : catalogState === 'error' ? 'Os broches não carregaram agora.' : 'Novos broches chegando em breve'}</p>
+          <p>${catalogState === 'error' ? 'Use o botão de recarregar o catálogo logo acima.' : 'O quadro está sendo montado com novos achados das feiras de Aracaju.'}</p>
+        </div>`;
+      return;
+    }
+
+    board.innerHTML = brooches.map((brooch, index) => {
+      const isSold = brooch.status === 'vendido';
+      const tilt = [-3, 2, -1.5, 3, -2.5, 1.5][index % 6];
+      return `
+        <article class="brooch-card${isSold ? ' is-sold' : ''}" data-id="${escapeHtml(brooch.id)}" tabindex="0" role="button"
+          aria-label="Ver detalhes de ${escapeHtml(brooch.title)}${isSold ? ' (vendido)' : ''}" style="--tilt:${tilt}deg; animation-delay:${Math.min(index * 60, 360)}ms">
+          <span class="brooch-pinhead" aria-hidden="true"></span>
+          <div class="brooch-medallion">
+            <img src="${escapeHtml(brooch.image)}" alt="${escapeHtml(brooch.title)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/broches/broche-onda.svg'">
+            ${isSold ? '<span class="brooch-sold-stamp">vendido</span>' : ''}
+          </div>
+          <div class="brooch-label">
+            <span class="brooch-badge">${escapeHtml(brooch.badge || 'Peça Única')}</span>
+            <h3 class="brooch-name">${escapeHtml(brooch.title)}</h3>
+            <div class="brooch-meta">${renderConditionTag(brooch.condition)}</div>
+            <div class="brooch-price-row">
+              <span class="brooch-price">${formatPrice(brooch.price)}</span>
+              ${brooch.originalPrice && !isSold ? `<span class="original-price">${formatPrice(brooch.originalPrice)}</span>` : ''}
+            </div>
+          </div>
+          ${isSold ? '' : `
+            <button class="brooch-add" type="button" data-action="add-brooch" data-id="${escapeHtml(brooch.id)}" aria-label="Adicionar ${escapeHtml(brooch.title)} à sacola">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              Levar este
+            </button>`}
+        </article>`;
+    }).join('');
+  }
+
+  function setupBroochBoard() {
+    const board = document.getElementById('brooch-board');
+    if (!board) return;
+    board.addEventListener('click', e => {
+      const add = e.target.closest('[data-action="add-brooch"]');
+      if (add) {
+        e.stopPropagation();
+        addToCart(add.dataset.id);
+        return;
+      }
+      const card = e.target.closest('.brooch-card');
+      if (card) openProductDetail(card.dataset.id);
+    });
+    board.addEventListener('keydown', e => {
+      if (e.target.matches('.brooch-card') && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openProductDetail(e.target.dataset.id);
+      }
+    });
+  }
+
   function updateFilterPillStyles() {
     elements.categoryPills.forEach(pill => {
       pill.classList.toggle('active', pill.getAttribute('data-category') === activeCategory);
@@ -564,7 +654,7 @@
     const savings = product.originalPrice ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : 0;
 
     elements.detailModalContent.innerHTML = `
-      <div class="modal-gallery-side wardrobe-open ${catalogCategory(product) === 'acessorios' ? 'accessory-view' : ''}">${catalogCategory(product) !== 'acessorios' ? `<div class="rack-hanger" aria-hidden="true"><svg viewBox="0 0 200 72" fill="none"><path d="M100 24v-7c0-10 15-10 15-1 0 5-6 7-10 9l-5 4M100 29 19 60q-5 4 2 5h158q7-1 2-5L100 29Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>` : ''}<div class="piece-stage" tabindex="0" aria-label="Visualização com profundidade. Arraste ou use as setas para inclinar a foto.">
+      <div class="modal-gallery-side wardrobe-open ${['acessorios', 'broches'].includes(catalogCategory(product)) ? 'accessory-view' : ''}${isBrooch(product) ? ' brooch-view' : ''}">${!['acessorios', 'broches'].includes(catalogCategory(product)) ? `<div class="rack-hanger" aria-hidden="true"><svg viewBox="0 0 200 72" fill="none"><path d="M100 24v-7c0-10 15-10 15-1 0 5-6 7-10 9l-5 4M100 29 19 60q-5 4 2 5h158q7-1 2-5L100 29Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>` : ''}<div class="piece-stage" tabindex="0" aria-label="Visualização com profundidade. Arraste ou use as setas para inclinar a foto.">
         <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}" draggable="false" decoding="async">
         ${isSold ? `<div class="sold-stamp-overlay"><span class="sold-stamp">Vendido</span></div>` : ''}</div><label class="piece-zoom">Ampliar <input type="range" min="1" max="1.8" step="0.05" value="1" aria-label="Ampliar foto da peça"></label><p class="piece-view-hint">Arraste para inclinar · use o controle para ampliar</p>
       </div>
@@ -1022,11 +1112,11 @@
 
     const title = document.getElementById('prod-title').value.trim();
     const category = document.getElementById('prod-category').value;
-    const size = document.getElementById('prod-size').value;
+    const size = category === 'broches' ? 'Único' : document.getElementById('prod-size').value;
     const price = parseFloat(document.getElementById('prod-price').value);
     const originalPrice = parseFloat(document.getElementById('prod-original-price').value) || (price * 2.2);
     const brand = document.getElementById('prod-brand').value.trim() || 'Garimpo Vintage';
-    const material = document.getElementById('prod-material').value.trim() || 'Linho & Algodão';
+    const material = document.getElementById('prod-material').value.trim() || (category === 'broches' ? 'Metal & esmalte' : 'Linho & Algodão');
     const condition = document.getElementById('prod-condition').value;
     const source = document.getElementById('prod-source').value.trim() || 'Garimpo por Aracaju';
     const vibe = document.getElementById('prod-vibe').value.trim() || 'Maresia & Mogno';
@@ -1373,6 +1463,16 @@
         tab.classList.add('active');
         adminStatusFilter = tab.getAttribute('data-status');
         renderAdminList();
+      });
+    });
+
+    // Admin - broches são sempre tamanho único
+    [['prod-category', 'prod-size'], ['edit-prod-category', 'edit-prod-size']].forEach(([categoryId, sizeId]) => {
+      const categorySelect = document.getElementById(categoryId);
+      const sizeSelect = document.getElementById(sizeId);
+      if (!categorySelect || !sizeSelect) return;
+      categorySelect.addEventListener('change', () => {
+        if (categorySelect.value === 'broches') sizeSelect.value = 'Único';
       });
     });
 

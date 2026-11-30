@@ -1,0 +1,418 @@
+/* ==========================================================================
+   VITRINE DE BROCHES: quadro de linho sálvia emoldurado em mogno
+   Usa os mesmos tokens de css/styles.css e css/refinements.css.
+   ========================================================================== */
+
+.brooch-section {
+  position: relative;
+  padding: 84px 0 96px;
+  background: var(--c-sand-100);
+  border-top: 1px solid #d8bc95;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.brooch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+  gap: 48px;
+  align-items: start;
+}
+
+/* --- Texto de abertura --- */
+.brooch-intro {
+  position: sticky;
+  top: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.brooch-intro .section-main-title {
+  margin: 0 0 6px;
+}
+
+.brooch-lead {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--c-charcoal-700);
+}
+
+.brooch-notes {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 4px;
+  padding-top: 16px;
+  border-top: 1px solid #cdb48f;
+}
+
+.brooch-notes li {
+  display: flex;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--c-charcoal-600);
+}
+
+.brooch-notes li span {
+  color: var(--c-magno-light);
+  flex-shrink: 0;
+}
+
+.brooch-counter {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--c-magno-primary);
+  min-height: 1.5em;
+}
+
+/* --- Moldura de madeira + quadro de linho --- */
+.brooch-board-frame {
+  padding: 14px;
+  border-radius: 6px;
+  background: var(--wood-grain);
+  box-shadow: 0 18px 40px rgba(64, 39, 30, 0.22), inset 0 0 0 1px rgba(255, 248, 236, 0.12);
+}
+
+.brooch-board {
+  --linen: #2b4a41;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 40px 28px;
+  padding: 44px 34px 40px;
+  min-height: 360px;
+  border-radius: 2px;
+  background-color: var(--linen);
+  /* trama de linho: fios cruzados bem sutis */
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 248, 236, 0.045) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 30% 20%, rgba(255, 248, 236, 0.08), transparent 60%),
+    radial-gradient(ellipse at 80% 90%, rgba(0, 0, 0, 0.22), transparent 55%);
+  box-shadow: inset 0 0 0 2px rgba(18, 33, 31, 0.6), inset 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* --- Cartão de broche --- */
+.brooch-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  outline-offset: 8px;
+  animation: cardReveal 0.5s ease both;
+}
+
+.brooch-pinhead {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  z-index: 3;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6dc96, var(--c-amber-gold) 55%, #6a400e);
+  box-shadow: 2px 4px 4px rgba(0, 0, 0, 0.45);
+}
+
+.brooch-medallion {
+  position: relative;
+  width: min(100%, 180px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(145deg, #f3d488, var(--c-amber-gold) 50%, #7c4f12);
+  box-shadow: 6px 12px 18px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.45s ease;
+}
+
+.brooch-medallion img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background: var(--c-white);
+  border: 3px solid #fff8ec;
+}
+
+.brooch-card:hover .brooch-medallion,
+.brooch-card:focus-visible .brooch-medallion {
+  transform: rotate(0deg) translateY(-6px) scale(1.04);
+  box-shadow: 10px 20px 26px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Etiqueta de papel presa por um fio */
+.brooch-label {
+  position: relative;
+  width: 100%;
+  max-width: 210px;
+  margin-top: 26px;
+  padding: 14px 14px 12px;
+  background: var(--c-white);
+  border-radius: 3px;
+  box-shadow: 3px 6px 12px rgba(0, 0, 0, 0.28);
+  transform: rotate(calc(var(--tilt, 0deg) * -0.6));
+  transition: transform 0.45s ease;
+}
+
+.brooch-label::before {
+  content: '';
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 1px;
+  height: 22px;
+  background: rgba(241, 228, 200, 0.7);
+}
+
+.brooch-label::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--linen, #2b4a41);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.brooch-card:hover .brooch-label {
+  transform: rotate(0deg);
+}
+
+.brooch-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-sage-500);
+}
+
+.brooch-name {
+  margin: 4px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--c-charcoal-900);
+}
+
+.brooch-meta {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.brooch-meta .condition-tag {
+  font-size: 0.7rem;
+}
+
+.brooch-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--c-sand-200);
+}
+
+.brooch-price {
+  font-family: var(--font-hand);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--c-magno-primary);
+}
+
+.brooch-price-row .original-price {
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.brooch-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 9px 18px;
+  border-radius: var(--radius-full);
+  background: var(--c-white);
+  color: var(--c-magno-primary);
+  font-family: var(--font-display, var(--font-serif));
+  font-size: 0.85rem;
+  border: 1px solid rgba(255, 248, 236, 0.5);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: var(--transition-smooth);
+}
+
+.brooch-add:hover,
+.brooch-add:focus-visible {
+  background: var(--c-magno-primary);
+  color: var(--c-white);
+  border-color: var(--c-magno-primary);
+}
+
+/* Vendido: fica no quadro, mas apagado e carimbado */
+.brooch-card.is-sold .brooch-medallion img {
+  filter: grayscale(0.85) brightness(0.8);
+}
+
+.brooch-card.is-sold .brooch-label {
+  opacity: 0.75;
+}
+
+.brooch-card.is-sold .brooch-price {
+  color: var(--c-charcoal-500);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.brooch-sold-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 4px 14px;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--c-white);
+  background: rgba(185, 56, 46, 0.88);
+  border: 2px solid var(--c-white);
+  border-radius: 6px;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Estado vazio / carregando */
+.brooch-empty {
+  grid-column: 1 / -1;
+  align-self: center;
+  justify-self: center;
+  max-width: 360px;
+  padding: 30px 26px 24px;
+  text-align: center;
+  background: var(--c-white);
+  border-radius: 3px;
+  box-shadow: 4px 8px 16px rgba(0, 0, 0, 0.3);
+  transform: rotate(-1.5deg);
+  color: var(--c-charcoal-600);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  position: relative;
+}
+
+.brooch-empty-pin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e2774a, var(--c-magno-primary) 60%, #40271e);
+  box-shadow: 2px 4px 4px rgba(0, 0, 0, 0.4);
+}
+
+.brooch-empty-title {
+  font-family: var(--font-display, var(--font-serif));
+  font-size: 1.25rem;
+  color: var(--c-magno-primary);
+  margin-bottom: 6px;
+}
+
+/* Detalhe do broche no modal: medalhão redondo em vez de cabide */
+.brooch-view .piece-stage {
+  border-radius: 50%;
+  overflow: hidden;
+  aspect-ratio: 1;
+  max-width: min(100%, 420px);
+  margin: 0 auto;
+  padding: 8px;
+  background: linear-gradient(145deg, #f3d488, var(--c-amber-gold) 50%, #7c4f12);
+  box-shadow: 8px 14px 24px rgba(64, 39, 30, 0.25);
+}
+
+.brooch-view .piece-stage img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 50%;
+  background: var(--c-white);
+}
+
+/* --- Responsivo --- */
+@media (max-width: 980px) {
+  .brooch-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .brooch-intro {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .brooch-section {
+    padding: 56px 0 64px;
+  }
+
+  .brooch-board-frame {
+    padding: 9px;
+  }
+
+  .brooch-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 14px;
+    padding: 30px 12px 28px;
+  }
+
+  .brooch-medallion {
+    width: min(100%, 130px);
+    padding: 4px;
+  }
+
+  .brooch-label {
+    margin-top: 20px;
+    padding: 12px 8px 10px;
+  }
+
+  .brooch-label::before {
+    top: -16px;
+    height: 16px;
+  }
+
+  .brooch-name {
+    font-size: 0.85rem;
+  }
+
+  .brooch-price {
+    font-size: 1.4rem;
+  }
+
+  .brooch-add {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brooch-card,
+  .brooch-medallion,
+  .brooch-label {
+    animation: none;
+    transition: none;
+  }
+}
